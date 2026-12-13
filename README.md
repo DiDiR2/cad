@@ -4,7 +4,7 @@
 
 ## Project main page
 
-[DiDiR2](https://github.com/didir2)
+[https://github.com/didir2](https://github.com/didir2)
 
 ## Maker
 
@@ -18,7 +18,13 @@ Make sure that you have the latest development snapshot which can be downloaded 
 
 ## How to compile
 
-Open [didir2.scad](didir2.scad) file with _OpenSCAD_ and press the _Preview_ button (or F5) ... and wait for several seconds (or minutes if you have a slow computer).
+Open [didir2.scad V2](https://github.com/DiDiR2/cad/blob/main/v2/didir2.scad) 
+
+or
+
+Open [didir2.scad V4](https://github.com/DiDiR2/cad/blob/main/v4/didir2.scad)
+
+file with _OpenSCAD_ and press the _Preview_ button (or F5) ... and wait for several seconds (or minutes if you have a slow computer).
 
 Then press _View all_ button (or Ctrl+Shift+V) to view the entire drawing and use the mouse to navigate.
 
