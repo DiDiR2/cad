@@ -1,8 +1,13 @@
 // DiDiR2 robot
-// Direct Drive Robot 2
-// github.com/didir2
-// Author: Mihai Oltean
+// DIrect DrIve Robot 2
+// Version 4
+// Last update on 2026.12.13
+
+// https://github.com/didir2
+
+// Maker: Mihai Oltean
 // https://mihaioltean.github.io, mihai.oltean@gmail.com
+
 // License: MIT
 //-------------------------------------------------------------------
 wheel_radius = 250;
@@ -41,27 +46,18 @@ module wheel()
         color("LightSteelBlue") cylinder(r = wheel_radius, h = wheel_thick, center = true);
         cylinder(r = wheel_internal_radius, h = wheel_thick + 2, center = true);
     }
+        // spokes
+    for (i=[0:20])
+    rotate([0, 0, i*18])
+        rotate([0, 90, 0])
+            cylinder(h = wheel_internal_radius, r = 2);
+
 }
 //-------------------------------------------------------------------
 module wheel_with_motor()
 {
     wheel();
     motor_hub();
-}
-//-------------------------------------------------------------------
-module balance_motor()
-{
-    motor_hub();
-    balance_weight_arm_length = wheel_motor_radius + 50;
-    
-    // weighted arm
-     rotate([0, 0, balance_weight_angle]){
-        rotate([-90, 0, 0]){
-                cylinder(h = balance_weight_arm_length, r = arm_bone_thick_radius);
-                translate ([0, 0, balance_weight_arm_length])
-                cylinder (r = 80, h= 50);
-        }
-    }
 }
 //-------------------------------------------------------------------
 module DiDiR2_arm()
@@ -114,7 +110,7 @@ module DiDiR2_arm()
      color("gray") cylinder(h = 80, r = 30);
 }
 //-------------------------------------------------------------------
-module DiDiR2()
+module DiDiR2_v4()
 {
 // one wheel
     rotate([90, 0, 0]) 
@@ -126,13 +122,7 @@ module DiDiR2()
     // shaft
     rotate([-90, 0, 0]) 
         cylinder (h = distance_between_wheels, r= 8);
-    
-    // motor for balance
-    translate([0, distance_to_balance_motor, 0])
-        rotate([-90, 0, 0])
-            balance_motor()
-            ;
-            
+                
     translate([0, distance_to_arm_motor1, 0])
             rotate([-90, 0, 0])
             rotate([0, 0, arm_angle2])
@@ -140,8 +130,6 @@ module DiDiR2()
                 ;
 }
 //----------------------------------------------------------------
-DiDiR2();
+DiDiR2_v4();
 
 //DiDiR2_arm();
-
-//balance_motor();
